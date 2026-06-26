@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>おみくじアプリ 教科書</title>
+  <style>
+    :root {
+      --bg: #f7f7f8;
+      --card: #ffffff;
+      --text: #222;
+      --muted: #666;
+      --line: #e6e6e8;
+      --code-bg: #1f2937;
+      --code-text: #f9fafb;
+      --accent: #2563eb;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+    }
+    header {
+      background: #111827;
+      color: white;
+      padding: 48px 20px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0 0 12px;
+      font-size: 34px;
+    }
+    header p {
+      margin: 0;
+      color: #d1d5db;
+    }
+    main {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 28px 18px 64px;
+    }
+    section {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.04);
+    }
+    h2 {
+      margin-top: 0;
+      border-left: 6px solid var(--accent);
+      padding-left: 12px;
+    }
+    h3 {
+      margin-top: 28px;
+    }
+    .point {
+      background: #eff6ff;
+      border-left: 5px solid var(--accent);
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin: 16px 0;
+    }
+    .warning {
+      background: #fff7ed;
+      border-left: 5px solid #f97316;
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin: 16px 0;
+    }
+    pre {
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 18px;
+      border-radius: 12px;
+      overflow-x: auto;
+      line-height: 1.6;
+      font-size: 14px;
+    }
+    code {
+      font-family: Consolas, Monaco, "Courier New", monospace;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 15px;
+    }
+    th, td {
+      border: 1px solid var(--line);
+      padding: 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f3f4f6;
+    }
+    ul {
+      padding-left: 22px;
+    }
+    .small {
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .tag {
+      display: inline-block;
+      background: #eef2ff;
+      color: #3730a3;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 13px;
+      margin-right: 6px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>おみくじアプリ 教科書</h1>
+    <p>HTML / CSS / JavaScript を初心者向けに1つずつ解説</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>1. この教材の目的</h2>
+      <p>
+        この教材は、完成コードをただコピペするためではなく、
+        <strong>「なぜこのコードを書くのか」</strong>を理解するための教科書です。
+      </p>
+      <div class="point">
+        今回のゴールは、ボタンを押すとランダムで運勢が表示される
+        <strong>おみくじアプリ</strong>を作ることです。
+      </div>
+    </section>
+
+    <section>
+      <h2>2. 要件定義</h2>
+      <table>
+        <tr><th>項目</th><th>内容</th></tr>
+        <tr><td>誰向け</td><td>暇つぶししたい人</td></tr>
+        <tr><td>課題</td><td>簡単に運勢を見たい</td></tr>
+        <tr><td>MVP</td><td>おみくじボタン、結果表示</td></tr>
+        <tr><td>結果</td><td>大吉、中吉、小吉、吉、末吉、凶</td></tr>
+        <tr><td>デザイン</td><td>スマホ対応、シンプル、白背景</td></tr>
+      </table>
+      <p class="small">
+        MVPとは「最低限必要な機能」のことです。最初から多機能にせず、小さく完成させるのが大事です。
+      </p>
+    </section>
+
+    <section>
+      <h2>3. ファイル構成</h2>
+      <pre><code>omikuji-app/
+├── index.html
+├── style.css
+└── script.js</code></pre>
+      <ul>
+        <li><strong>index.html</strong>：画面の骨組み</li>
+        <li><strong>style.css</strong>：見た目のデザイン</li>
+        <li><strong>script.js</strong>：ボタンを押した時の動き</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>4. index.html の教科書</h2>
+      <p>HTMLは、Webページの<strong>骨組み</strong>を作る役割です。</p>
+      <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;ja&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;title&gt;おみくじアプリ&lt;/title&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;main class=&quot;container&quot;&gt;
+    &lt;h1&gt;今日の運勢&lt;/h1&gt;
+
+    &lt;p class=&quot;description&quot;&gt;ボタンを押しておみくじを引いてみよう&lt;/p&gt;
+
+    &lt;button id=&quot;drawButton&quot;&gt;おみくじを引く&lt;/button&gt;
+
+    &lt;p id=&quot;result&quot; class=&quot;result&quot;&gt;結果がここに表示されます&lt;/p&gt;
+  &lt;/main&gt;
+
+  &lt;script src=&quot;script.js&quot;&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+      <h3>重要ポイント</h3>
+      <table>
+        <tr><th>コード</th><th>意味</th></tr>
+        <tr><td><code>&lt;!DOCTYPE html&gt;</code></td><td>これはHTML文書です、とブラウザに伝える</td></tr>
+        <tr><td><code>&lt;html lang="ja"&gt;</code></td><td>ページの言語が日本語であることを示す</td></tr>
+        <tr><td><code>&lt;meta name="viewport"&gt;</code></td><td>スマホ対応に必要</td></tr>
+        <tr><td><code>&lt;link rel="stylesheet" href="style.css"&gt;</code></td><td>CSSファイルを読み込む</td></tr>
+        <tr><td><code>&lt;button id="drawButton"&gt;</code></td><td>JavaScriptで取得するためにidを付けている</td></tr>
+        <tr><td><code>&lt;p id="result"&gt;</code></td><td>おみくじ結果を表示する場所</td></tr>
+        <tr><td><code>&lt;script src="script.js"&gt;</code></td><td>JavaScriptファイルを読み込む</td></tr>
+      </table>
+
+      <div class="warning">
+        <strong>初心者ポイント：</strong>
+        JavaScriptで操作したいHTML要素には、<code>id</code> を付けると分かりやすいです。
+      </div>
+    </section>
+
+    <section>
+      <h2>5. style.css の教科書</h2>
+      <p>CSSは、Webページの<strong>見た目</strong>を整える役割です。</p>
+      <pre><code>body {
+  margin: 0;
+  font-family: sans-serif;
+  background-color: #fff;
+  color: #333;
+}
+
+.container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  text-align: center;
+}
+
+h1 {
+  font-size: 32px;
+  margin-bottom: 16px;
+}
+
+.description {
+  font-size: 16px;
+  margin-bottom: 24px;
+}
+
+button {
+  padding: 14px 28px;
+  font-size: 18px;
+  border: none;
+  border-radius: 8px;
+  background-color: #333;
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: 0.8;
+}
+
+.result {
+  margin-top: 32px;
+  font-size: 32px;
+  font-weight: bold;
+}
+
+@media (max-width: 600px) {
+  h1 {
+    font-size: 28px;
+  }
+
+  .result {
+    font-size: 28px;
+  }
+
+  button {
+    width: 100%;
+    max-width: 300px;
+  }
+}</code></pre>
+
+      <h3>重要ポイント</h3>
+      <table>
+        <tr><th>コード</th><th>意味</th></tr>
+        <tr><td><code>margin: 0;</code></td><td>ブラウザの余白を消す</td></tr>
+        <tr><td><code>font-family: sans-serif;</code></td><td>読みやすいゴシック体にする</td></tr>
+        <tr><td><code>min-height: 100vh;</code></td><td>画面の高さ全体を使う</td></tr>
+        <tr><td><code>display: flex;</code></td><td>要素を並べやすくする</td></tr>
+        <tr><td><code>justify-content: center;</code></td><td>縦方向の中央寄せ</td></tr>
+        <tr><td><code>align-items: center;</code></td><td>横方向の中央寄せ</td></tr>
+        <tr><td><code>border-radius: 8px;</code></td><td>角を丸くする</td></tr>
+        <tr><td><code>@media (max-width: 600px)</code></td><td>スマホ用のデザイン調整</td></tr>
+      </table>
+
+      <div class="point">
+        <strong>今回のCSSの中心：</strong>
+        Flexboxを使って、画面の中央におみくじアプリを配置しています。
+      </div>
+    </section>
+
+    <section>
+      <h2>6. script.js の教科書</h2>
+      <p>JavaScriptは、Webページに<strong>動き</strong>を付ける役割です。</p>
+      <pre><code>const fortunes = [&quot;大吉&quot;, &quot;中吉&quot;, &quot;小吉&quot;, &quot;吉&quot;, &quot;末吉&quot;, &quot;凶&quot;];
+
+const drawButton = document.getElementById(&quot;drawButton&quot;);
+const result = document.getElementById(&quot;result&quot;);
+
+drawButton.addEventListener(&quot;click&quot;, () =&gt; {
+  const randomIndex = Math.floor(Math.random() * fortunes.length);
+  result.textContent = fortunes[randomIndex];
+});</code></pre>
+
+      <h3>1行ずつ解説</h3>
+      <table>
+        <tr><th>コード</th><th>意味</th></tr>
+        <tr>
+          <td><code>const fortunes = [...]</code></td>
+          <td>運勢の一覧を配列として保存しています。配列は複数のデータをまとめる箱です。</td>
+        </tr>
+        <tr>
+          <td><code>document.getElementById("drawButton")</code></td>
+          <td>HTMLの中から <code>id="drawButton"</code> のボタンを取得します。</td>
+        </tr>
+        <tr>
+          <td><code>document.getElementById("result")</code></td>
+          <td>HTMLの中から結果表示用の場所を取得します。</td>
+        </tr>
+        <tr>
+          <td><code>addEventListener("click", ...)</code></td>
+          <td>ボタンがクリックされた時に、中の処理を実行します。</td>
+        </tr>
+        <tr>
+          <td><code>Math.random()</code></td>
+          <td>0以上1未満のランダムな小数を作ります。</td>
+        </tr>
+        <tr>
+          <td><code>fortunes.length</code></td>
+          <td>配列の中に何個データがあるかを数えます。今回は6個です。</td>
+        </tr>
+        <tr>
+          <td><code>Math.floor()</code></td>
+          <td>小数を切り捨てて整数にします。</td>
+        </tr>
+        <tr>
+          <td><code>result.textContent = ...</code></td>
+          <td>HTML上の文字を、新しい結果に書き換えます。</td>
+        </tr>
+      </table>
+
+      <div class="warning">
+        <strong>最重要ポイント：</strong>
+        今回のJavaScriptは「ボタンを取得 → クリックを検知 → ランダムに選ぶ → 画面を書き換える」という流れです。
+      </div>
+    </section>
+
+    <section>
+      <h2>7. 全体の動き</h2>
+      <ol>
+        <li>HTMLでボタンと結果表示欄を用意する</li>
+        <li>CSSで中央配置・スマホ対応・ボタンデザインを作る</li>
+        <li>JavaScriptでボタンを取得する</li>
+        <li>ボタンが押されたらランダムな数字を作る</li>
+        <li>配列から運勢を1つ選ぶ</li>
+        <li>選んだ運勢を画面に表示する</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>8. AIへの指示例</h2>
+      <pre><code>HTML/CSS/JavaScriptのみでおみくじアプリを作ってください。
+
+要件：
+・ボタンを押すとランダムで運勢を表示
+・結果は 大吉、中吉、小吉、吉、末吉、凶
+・スマホ対応
+・白背景でシンプル
+・初心者向けにコードコメントも付けてください</code></pre>
+    </section>
+
+    <section>
+      <h2>9. GitHub公開前チェック</h2>
+      <ul>
+        <li>index.html / style.css / script.js が同じフォルダにある</li>
+        <li>ブラウザで表示できる</li>
+        <li>ボタンを押すと結果が変わる</li>
+        <li>スマホ幅でも崩れない</li>
+        <li>README.md を作った</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>10. 理解度チェック</h2>
+      <ol>
+        <li><code>id</code> は何のために付ける？</li>
+        <li><code>addEventListener</code> は何をする？</li>
+        <li><code>Math.random()</code> はどんな数字を作る？</li>
+        <li><code>Math.floor()</code> は何をする？</li>
+        <li><code>textContent</code> は何をする？</li>
+        <li><code>@media</code> は何のために使う？</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>11. 次の改造案</h2>
+      <ul>
+        <li>大吉なら「最高の1日になりそう！」などメッセージを出す</li>
+        <li>結果ごとに色を変える</li>
+        <li>もう一度引くボタンを作る</li>
+        <li>アニメーションを付ける</li>
+        <li>引いた日時を表示する</li>
+      </ul>
+      <div class="point">
+        次に学ぶべき内容は、<span class="tag">if文</span><span class="tag">オブジェクト</span><span class="tag">classList</span>です。
+      </div>
+    </section>
+  </main>
+</body>
+</html>
